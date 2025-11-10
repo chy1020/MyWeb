@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>贪吃蛇游戏(李昕岑洋定制版)</title>
+    <link rel="stylesheet" href="/MyWeb/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <!-- 虚拟按键区域 -->
+        <div class="btn-container">
+            <button class="game-btn" data-action="up">↑</button>
+            <button class="game-btn" data-action="down">↓</button>
+            <button class="game-btn" data-action="left">←</button>
+            <button class="game-btn" data-action="right">→</button>
+            <button class="game-btn speed-btn" data-action="speed">加速</button>
+        </div>
+    </div>
+
+    <!-- 游戏资源预加载 -->
+    <div class="preload" style="display: none;">
+        <img src="assets/图片.png" alt="背景">
+        <img src="assets/蛇头.png" alt="蛇头">
+        <img src="assets/蛇身.png" alt="蛇身">
+        <img src="assets/食物.png" alt="食物">
+        <img src="assets/上键.png" alt="上键">
+        <img src="assets/下键.png" alt="下键">
+        <img src="assets/左键.png" alt="左键">
+        <img src="assets/右键.png" alt="右键">
+        <img src="assets/加速键.png" alt="加速键">
+        <audio src="assets/吃到金币类.wav" preload="auto"></audio>
+        <audio src="assets/失败.wav" preload="auto"></audio>
+        <audio src="assets/游戏音乐.wav" preload="auto"></audio>
+    </div>
+
+    <script src="/MyWeb/game.js"></script>
+</body>
+</html>

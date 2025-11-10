@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    touch-action: manipulation; /* 避免触摸偏移 */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000;
+    font-family: "SimHei", sans-serif;
+    overflow: hidden;
+}
+
+.game-container {
+    position: relative;
+    width: 360px;
+    height: 750px;
+}
+
+#gameCanvas {
+    width: 360px;
+    height: 750px;
+    background-color: #000;
+    display: block;
+    border: 2px solid #333;
+    border-radius: 8px;
+}
+
+/* 按键容器：方向键居中偏下，加速键在左上方 */
+.btn-container {
+    position: absolute;
+    top: 480px; /* 比游戏区(450px)稍靠下，实现"居中偏下" */
+    left: 0;
+    width: 100%;
+    height: 270px; /* 预留足够空间 */
+    pointer-events: none;
+}
+
+/* 所有按键的基础样式：尺寸统一，点击区域与图标完全重合 */
+.game-btn {
+    position: absolute;
+    width: 70px; /* 稍大一点，操作更舒适 */
+    height: 70px;
+    border: none;
+    background-color: transparent; /* 完全透明，只显示图标 */
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 0.9;
+    z-index: 10; /* 确保点击区域在图标上方 */
+}
+
+/* 按键按下反馈 */
+.game-btn:active {
+    opacity: 0.6;
+    transform: scale(0.95);
+}
+
+/* 方向键布局：居中偏下，相互间距拉开 */
+[data-action="up"] {
+    left: 145px; /* 屏幕中心(180px)左移35px，与图标左对齐 */
+    top: 0px; /* 最上方 */
+}
+
+[data-action="down"] {
+    left: 145px;
+    top: 100px; /* 与上键间距140px，拉开距离 */
+}
+
+[data-action="left"] {
+    left: 75px; /* 与上键左间距90px */
+    top: 50px; /* 垂直居中于上下键之间 */
+}
+
+[data-action="right"] {
+    left: 195px; /* 与上键右间距90px */
+    top: 50px;
+}
+
+/* 加速键：在方向键左上方，不贴紧 */
+[data-action="speed"] {
+    left: 20px; /* 左侧留空 */
+    top: -30px; /* 比方向键上沿高30px，形成"左上"关系 */
+    width: 80px; /* 加速键稍大一点 */
+    height: 60px;
+}
+
+/* 响应式适配 */
+@media (max-width: 360px) {
+    .game-container, #gameCanvas {
+        width: 100vw;
+        height: 100vh;
+    }
+    .btn-container {
+        top: calc(100vh * 0.65); /* 按比例保持位置 */
+    }
+}
